@@ -329,7 +329,18 @@ function newId(){return Array.from(crypto.getRandomValues(new Uint32Array(3)),x=
 function newCode(){return sample('ABCDEFGHIJKLMNOPQRSTUVWXYZ')+String(Math.floor(Math.random()*1000)).padStart(3,'0')}
 function nickname(value){const n=String(value||'').trim();check(n.length>=1&&Array.from(n).length<=12,'닉네임은 1~12자로 입력해 주세요.');return n}
 function room(code,invite,name){const id=newId();return {code,invite,host:id,players:[{id,name:nickname(name),score:0}],mode:MODES[0],topic:'랜덤',number:0,history:{},r:null,version:0}}
-function join(s,name){name=nickname(name);check(s.players.length<24,'방 정원은 24명이에요.');check(!s.players.some(p=>p.name===name),'이미 사용 중인 닉네임이에요.');const p={id:newId(),name,score:0};s.players.push(p);s.version++;return p.id}
+
+function assignColorSlots(s){
+ const guests=s.players.filter(p=>p.id!==s.host);
+ const used=new Set(guests.map(p=>p.colorSlot).filter(Number.isInteger));
+ let next=0;
+ for(const p of guests){
+  if(Number.isInteger(p.colorSlot))continue;
+  while(used.has(next))next++;
+  p.colorSlot=next;used.add(next++);
+ }
+}
+function join(s,name){name=nickname(name);check(s.players.length<24,'방 정원은 24명이에요.');check(!s.players.some(p=>p.name===name),'이미 사용 중인 닉네임이에요.');const p={id:newId(),name,score:0};s.players.push(p);assignColorSlots(s);s.version++;return p.id}
 function deal(s,topic,mode,count){
  const {words,pairs}=catalog[topic], h=s.history[topic]||={used:{},duos:{}};
  const age=i=>h.used[i]||0, stamp=s.number;
@@ -361,7 +372,7 @@ function act(s,id,a,data={}){
  check(s.players.some(p=>p.id===id),'참가 정보를 찾을 수 없어요.');
  const host=id===s.host,r=s.r;
  if(a==='setup'){check(host&&!r,'대기실에서 방장만 변경할 수 있어요.');check(MODES.includes(data.mode)&&['랜덤',...topics].includes(data.topic),'선택을 확인해 주세요.');s.mode=data.mode;s.topic=data.topic}
- else if(a==='remove'){check(host&&!r&&data.to!==s.host&&s.players.some(p=>p.id===data.to),'대기실에서 다른 참가자만 제외할 수 있어요.');s.players=s.players.filter(p=>p.id!==data.to)}
+ else if(a==='remove'){check(host&&!r&&data.to!==s.host&&s.players.some(p=>p.id===data.to),'대기실에서 다른 참가자만 제외할 수 있어요.');assignColorSlots(s);s.players=s.players.filter(p=>p.id!==data.to)}
  else if(a==='start'){check(host&&!r,'이미 시작했거나 방장이 아니에요.');begin(s)}
  else if(a==='lobby'){check(host&&r?.stage==='result','방장만 다음 판을 열 수 있어요.');s.r=null}
  else if(a==='cancel'){check(host&&r&&r.stage!=='result','이 판을 종료할 수 없어요.');end(s,'라운드 종료 · 점수 미반영',{})}
