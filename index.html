@@ -412,7 +412,6 @@ function project(s,id){
  const r=s.r;if(!r)return base;const {stage,mode,topic,ids,first,dir,ready,rank,pool,opened}=r;
  const v={stage,mode,topic,ids,first,dir,ready,rank,pool,opened,round:s.number,ballot:r.logs.length+(stage==='vote'?1:0),cast:Object.keys(r.votes),cards:{}};base.r=v;
  if(ids.includes(id)){const who=mode===MODES[2];for(const pid of ids){if(who?pid!==id||rank.includes(pid)||stage==='result':pid===id){const idx=r.cards[pid];v.cards[pid]=idx==null?null:catalog[topic].words[idx]}}}
- if(stage==='talk'&&mode===MODES[1]&&ids.includes(id))v.liarWord=catalog[topic].words[r.cards[r.liar]][0];
  if(stage==='count')v.current=r.logs.at(-1);
  if(stage==='guess'||stage==='result'){v.liar=r.liar;v.judge=r.judge;v.marked=r.marked}
  if(stage==='result'){Object.assign(v,{logs:r.logs,gains:r.gains,outcome:r.outcome});if(mode!==MODES[2]){v.answer=catalog[topic].words[r.answer][0];if(mode===MODES[1])v.alternate=catalog[topic].words[r.cards[r.liar]][0]}}
@@ -496,9 +495,7 @@ function card(r){
  function detail(text){return r.topic==='축구선수'?text.split(' · ').map(esc).join('<br>'):esc(text)}
  if(isWho){body='<div class="others">'+r.ids.map(id=>row(name(id),'<strong>'+(r.cards[id]?esc(r.cards[id][0]):'나 · ?')+'</strong>'+(r.cards[id]&&id!==view.me?'<div class="mini muted">'+detail(r.cards[id].slice(1).join(' · '))+'</div>':''))).join('')+'</div>'}
  else{const card=r.cards[view.me];body=card?'<small>'+esc(r.topic)+'</small><strong>'+esc(card[0])+'</strong><p>'+detail(card[1])+'</p>'+(card[2]?'<small>'+esc(card[2])+'</small>':''):'<small>'+esc(r.topic)+'</small><strong>당신은 라이어</strong><p>대화를 듣고 제시어를 추측하세요.</p>'}
- const main=coveredCard('secret',isWho?'친구들의 제시어':'제시어 확인',body,'좌우로 밀기 · 놓으면 닫힘');
- if(!r.liarWord)return main;
- return main+coveredCard('liar-word','바보 라이어 제시어 확인','<small>바보 라이어의 제시어</small><strong>'+esc(r.liarWord)+'</strong>','내 단어와 비교하면 역할을 알 수 있어요.');
+ return coveredCard('secret',isWho?'친구들의 제시어':'제시어 확인',body,'좌우로 밀기 · 놓으면 닫힘');
 }
 function talk(r){
  const isWho=r.mode===MODES[2],host=view.me===view.host,all=r.ready.length===r.ids.length,ready=r.ready.includes(view.me);
@@ -524,7 +521,7 @@ function result(r){
  const ordered=r.mode===MODES[2]&&r.rank.length===r.ids.length?r.rank:r.ids.slice().sort((a,b)=>(r.gains[b]||0)-(r.gains[a]||0));
  const details=r.logs?.map((log,k)=>{const voters=log.filter(([,to])=>to===view.me).map(([from])=>name(from));return row((r.logs.length>1?(k+1)+'차 · ':'')+'나를 찍은 사람',voters.length?voters.join(', ')+' ('+voters.length+'표)':'0표')}).join('')||'';
  const roundScores=ordered.map((id,i)=>{const p=view.players.find(x=>x.id===id);return row('<div class="line">'+(r.rank.length===r.ids.length?'<b class="rank">'+(i+1)+'위</b>':'')+person(p)+'</div>','<b class="rank">+'+(r.gains[id]||0)+'</b> <small>누적 '+p.score+'점</small>')}).join('');
- return '<div class="stack"><section class="paper stack"><h2>'+esc(r.outcome)+'</h2>'+(r.mode!==MODES[2]?'<div class="heroVote"><small>제시어</small><h2>'+esc(r.answer)+'</h2><p>라이어 · '+name(r.liar)+(r.alternate?' / '+esc(r.alternate):'')+'</p>'+(r.marked?'<p class="quiet">최다 득표 · '+name(r.marked)+'</p>':'')+'</div>':'<div>'+r.ids.map(id=>row(name(id),esc(r.cards[id]?.[0]||'—'))).join('')+'</div>')+(details?'<div class="voteList">'+details+'</div>':'')+(!net&&details?btn('다른 사람의 득표 보기','resultSwitch','ghost'):'')+'</section><section class="paper"><h2>라운드 점수</h2>'+roundScores+'</section>'+((view.me===view.host||!net)?btn('다음 판 준비　→','lobby','primary'):'<p class="quiet">방장이 다음 판을 준비할 수 있어요.</p>')+'</div>'
+ return '<div class="stack"><section class="paper stack"><h2>'+esc(r.outcome)+'</h2>'+(r.mode!==MODES[2]?'<div class="heroVote"><small>제시어</small><h2>'+esc(r.answer)+'</h2><p>라이어 · '+name(r.liar)+'</p>'+(r.marked?'<p class="quiet">최다 득표 · '+name(r.marked)+'</p>':'')+'</div>':'<div>'+r.ids.map(id=>row(name(id),esc(r.cards[id]?.[0]||'—'))).join('')+'</div>')+(r.mode===MODES[1]&&r.alternate?coveredCard('liar-word','바보라이어 제시어 확인','<small>바보라이어의 제시어</small><strong>'+esc(r.alternate)+'</strong>','좌우로 밀기 · 놓으면 닫힘'):'')+(details?'<div class="voteList">'+details+'</div>':'')+(!net&&details?btn('다른 사람의 득표 보기','resultSwitch','ghost'):'')+'</section><section class="paper"><h2>라운드 점수</h2>'+roundScores+'</section>'+((view.me===view.host||!net)?btn('다음 판 준비　→','lobby','primary'):'<p class="quiet">방장이 다음 판을 준비할 수 있어요.</p>')+'</div>'
 }
 function render(){
  status();if(!view){home();return}if(!view.r){lobby();return}
