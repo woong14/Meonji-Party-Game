@@ -12,7 +12,7 @@ main{max-width:1120px;margin:auto;padding:48px 28px 60px}.land{display:grid;grid
 .secret{position:relative;border:1px solid #57554b;border-radius:19px;overflow:hidden;background:#292924;user-select:none;-webkit-user-select:none;touch-action:pan-y;min-height:230px;display:grid;isolation:isolate}.inside,.lid{grid-area:1/1}.inside{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;visibility:hidden}.secret.shown .inside{visibility:visible}.inside strong{font-size:clamp(25px,7vw,38px);letter-spacing:-.05em;line-height:1.25}.inside p{color:#dddcd1;font-size:15px}.inside small{color:#c2c3b8}.lid{z-index:1;background:repeating-linear-gradient(130deg,#232725 0 9px,#262a27 9px 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;transition:transform .16s ease-out;pointer-events:none;min-height:230px}.lid i{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--gold);color:#201d15;font-size:28px;font-style:normal}.lid span{font-size:13px;color:#cccabe}.secret.drag .lid{transition:none}.secret.shown .lid{opacity:0}.others{width:100%}.others .row{padding:8px 0}.others strong{font-size:17px}.votegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.votegrid button{padding:13px}.heroVote{background:#252821;border:1px solid #414737;border-radius:17px;padding:26px;text-align:center}.heroVote h2{font-size:32px;color:var(--gold);margin:7px 0;animation:pop .28s ease-out}.rail{display:flex;gap:4px}.rail i{height:4px;flex:1;background:#393b36;border-radius:4px}.rail .on{background:var(--gold)}.rank{color:var(--gold);font-weight:700}.name{overflow-wrap:anywhere}.toast{position:fixed;z-index:8;bottom:22px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;padding:11px 17px;border-radius:12px;background:#fbefd5;color:#262016;box-shadow:0 5px 25px #0005;pointer-events:none}.toast:empty{display:none}dialog{border:1px solid var(--edge);border-radius:20px;background:#1e2122;color:var(--ink);width:min(420px,92vw);padding:25px;max-height:90dvh}dialog::backdrop{background:#050706bd}.help{font-size:14px;color:var(--mute)}.help summary{cursor:pointer;min-height:38px;display:flex;align-items:center}.help p{margin:6px 0}.mini{font-size:12px}.entry-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.roundopts{display:flex;justify-content:flex-end;margin-top:14px}.roomnav{display:flex;align-items:center;gap:10px}.confirm{max-width:420px}.footnote{margin:18px 0;color:var(--mute);font-size:13px}.solohelp{margin-top:14px}.passed{text-align:center;padding:34px 20px}.passed h2{font-size:30px;margin:14px}.mainnum{font-size:48px;letter-spacing:-.05em;font-weight:780}.winner{color:var(--gold)}.voteList{font-size:14px}.cols{display:flex;gap:10px}.key{margin-top:4px;color:var(--mute);font-size:12px}
 @keyframes pop{from{transform:translateY(7px);opacity:.2}to{transform:translateY(0);opacity:1}}@media(min-width:1000px){main{padding-top:60px}.cover{min-height:485px}.entry{padding:35px}.art{height:225px}.tile{width:153px;height:198px}}@media(max-width:720px){header{height:58px;padding:0 18px}main{padding:18px 15px 36px}.land,.grid{grid-template-columns:1fr}.land{gap:13px}.cover{min-height:138px;padding:22px;justify-content:center}.cover h1{font-size:clamp(29px,8.4vw,45px)}.cover p{font-size:13px;max-width:200px}.art{position:absolute;right:25px;top:10px;width:90px;height:116px;transform:scale(.57);transform-origin:50% 50%}.entry,.panel,.paper{padding:19px}.entry{gap:14px}.entry h2{font-size:25px}.toprow{align-items:center;margin-bottom:16px}.grid{gap:13px}.pills button{min-height:41px}.secret,.lid,.inside{min-height:215px}.people{max-height:none}.wordmark{font-size:19px}.status{font-size:12px}.header .mark{width:28px;height:28px}.qrmini{max-width:100px}.roomnav{gap:6px}.roomnav .btn{padding:8px 10px;min-height:38px}.toprow h1{font-size:29px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 #liar-word,#liar-word .lid,#liar-word .inside{min-height:124px}#liar-word .lid{display:grid;grid-template-columns:auto minmax(0,max-content);grid-template-rows:auto auto;align-content:center;justify-content:center;gap:1px 12px;padding:12px}#liar-word .lid i{grid-row:1/3;width:38px;height:38px;font-size:23px}#liar-word .lid span{font-size:12px}
-</style></head><body><header><div class="wordmark"><span class="mark" aria-hidden="true"></span>먼지파티게임</div><div class="status"><span class="dot"></span><span id="status"></span></div></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" class="toast" role="status"></div>
+.player-name,.person .tag{color:var(--player-color)}.person .avatar{background:var(--player-color);color:#23262a}.primary .player-name{background:#23262a;padding:2px 7px;border-radius:6px}</style></head><body><header><div class="wordmark"><span class="mark" aria-hidden="true"></span>먼지파티게임</div><div class="status"><span class="dot"></span><span id="status"></span></div></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" class="toast" role="status"></div>
 
 <script id="catalog-source">
 const catalog = {};
@@ -345,7 +345,18 @@ function newId(){return Array.from(crypto.getRandomValues(new Uint32Array(3)),x=
 function newCode(){return sample('ABCDEFGHIJKLMNOPQRSTUVWXYZ')+String(Math.floor(Math.random()*1000)).padStart(3,'0')}
 function nickname(value){const n=String(value||'').trim();check(n.length>=1&&Array.from(n).length<=12,'닉네임은 1~12자로 입력해 주세요.');return n}
 function room(code,invite,name){const id=newId();return {code,invite,host:id,players:[{id,name:nickname(name),score:0}],mode:MODES[0],topic:'랜덤',number:0,history:{},r:null,version:0}}
-function join(s,name){name=nickname(name);check(s.players.length<24,'방 정원은 24명이에요.');check(!s.players.some(p=>p.name===name),'이미 사용 중인 닉네임이에요.');const p={id:newId(),name,score:0};s.players.push(p);s.version++;return p.id}
+
+function assignColorSlots(s){
+ const guests=s.players.filter(p=>p.id!==s.host);
+ const used=new Set(guests.map(p=>p.colorSlot).filter(Number.isInteger));
+ let next=0;
+ for(const p of guests){
+  if(Number.isInteger(p.colorSlot))continue;
+  while(used.has(next))next++;
+  p.colorSlot=next;used.add(next++);
+ }
+}
+function join(s,name){name=nickname(name);check(s.players.length<24,'방 정원은 24명이에요.');check(!s.players.some(p=>p.name===name),'이미 사용 중인 닉네임이에요.');const p={id:newId(),name,score:0};s.players.push(p);assignColorSlots(s);s.version++;return p.id}
 function deal(s,topic,mode,count){
  const {words,pairs}=catalog[topic], h=s.history[topic]||={used:{},duos:{}};
  const age=i=>h.used[i]||0, stamp=s.number;
@@ -377,7 +388,7 @@ function act(s,id,a,data={}){
  check(s.players.some(p=>p.id===id),'참가 정보를 찾을 수 없어요.');
  const host=id===s.host,r=s.r;
  if(a==='setup'){check(host&&!r,'대기실에서 방장만 변경할 수 있어요.');check(MODES.includes(data.mode)&&['랜덤',...topics].includes(data.topic),'선택을 확인해 주세요.');s.mode=data.mode;s.topic=data.topic}
- else if(a==='remove'){check(host&&!r&&data.to!==s.host&&s.players.some(p=>p.id===data.to),'대기실에서 다른 참가자만 제외할 수 있어요.');s.players=s.players.filter(p=>p.id!==data.to)}
+ else if(a==='remove'){check(host&&!r&&data.to!==s.host&&s.players.some(p=>p.id===data.to),'대기실에서 다른 참가자만 제외할 수 있어요.');assignColorSlots(s);s.players=s.players.filter(p=>p.id!==data.to)}
  else if(a==='start'){check(host&&!r,'이미 시작했거나 방장이 아니에요.');begin(s)}
  else if(a==='lobby'){check(host&&r?.stage==='result','방장만 다음 판을 열 수 있어요.');s.r=null}
  else if(a==='cancel'){check(host&&r&&r.stage!=='result','이 판을 종료할 수 없어요.');end(s,'라운드 종료 · 점수 미반영',{})}
@@ -456,8 +467,15 @@ function help(){popup('<h2>친구와 입장하기</h2><p>한 사람이 방을 �
 function home(){const name=$('#nick')?.value??'',code=$('#roomcode')?.value??query.get('r')??'';
  app.innerHTML='<div class="land"><section class="cover"><div class="art" aria-hidden="true"><i class="tile back"></i><i class="tile front"><b class="eye"></b></i></div><div class="cover-copy"><p>라이어 · 바보 라이어 · 나는 누구?</p></div></section><section class="panel entry"><h2>'+(net&&homeTab==='join'?'방에 들어가기':'같이 플레이하기')+'</h2>'+(net?'<div class="pills">'+['create','join'].map((x,i)=>'<button data-a="tab" data-v="'+x+'" class="'+(homeTab===x?'sel':'')+'">'+['방 만들기','코드로 참가'][i]+'</button>').join('')+'</div>':'<p class="quiet">이 기기를 돌려가며 플레이해요.</p>')+field('닉네임','nick','어떻게 불러드릴까요?',name,'maxlength="12" autocomplete="off"')+(net&&homeTab==='join'?field('방 코드','roomcode','예: K307',code,'maxlength="4" autocapitalize="characters" spellcheck="false"'):'')+btn(net&&homeTab==='join'?'방 들어가기　→':'방 만들기　→','enter','primary wide')+'<div class="entry-foot">'+(!net?'<button class="linkbtn" data-a="demo">3명으로 바로 체험</button>':'')+'<button class="linkbtn" data-a="help">참여 방법</button></div></section></div>'}
 function who(id){return view.players.find(p=>p.id===id)?.name||'참가자'}
-function name(id){return '<span class="name">'+esc(who(id))+'</span>'}
-function person(p){return '<div class="person"><span class="avatar">'+esc(Array.from(p.name)[0])+'</span><b>'+esc(p.name)+'</b>'+(p.id===view.host?'<span class="tag">방장</span>':'')+'</div>'}
+const guestColors=['#F6DB92','#ADC1FA','#F6AAA6','#ECC0D8','#B5DDB5','#A6DBEE','#D1BFF1'];
+function playerColor(id){
+ if(id===view.host)return '#FFFFFF';
+ const guests=view.players.filter(p=>p.id!==view.host), index=guests.findIndex(p=>p.id===id);
+ if(index<0)return 'inherit';
+ return guestColors[(guests[index].colorSlot??index)%guestColors.length]
+}
+function name(id){return '<span class="name player-name" style="--player-color:'+playerColor(id)+'">'+esc(who(id))+'</span>'}
+function person(p){return '<div class="person" style="--player-color:'+playerColor(p.id)+'"><span class="avatar">'+esc(Array.from(p.name)[0])+'</span><b>'+name(p.id)+'</b>'+(p.id===view.host?'<span class="tag">방장</span>':'')+'</div>'}
 function topbar(title,cap){return '<div class="toprow"><div><div class="caption">'+cap+'</div><h1>'+title+'</h1></div><div class="roomnav"><span class="code smallcode">'+esc(view.code)+'</span>'+btn('⋯','options','ghost','aria-label="방 메뉴"')+'</div></div>'}
 function inviteURL(){return location.origin+location.pathname.replace(/index\.html$/,'')+'?r='+encodeURIComponent(view.code)+'&i='+encodeURIComponent(view.invite)}
 function inviteBox(){return '<div class="qrbox"><div class="qr qrmini">'+makeQR(inviteURL())+'</div><div class="stack"><p class="quiet">기본 카메라로 스캔해요.</p>'+btn('QR 크게 보기','qr','ghost')+'</div></div>'}
