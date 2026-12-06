@@ -396,7 +396,6 @@ function project(s,id){
  const r=s.r;if(!r)return base;const {stage,mode,topic,ids,first,dir,ready,rank,pool,opened}=r;
  const v={stage,mode,topic,ids,first,dir,ready,rank,pool,opened,round:s.number,ballot:r.logs.length+(stage==='vote'?1:0),cast:Object.keys(r.votes),cards:{}};base.r=v;
  if(ids.includes(id)){const who=mode===MODES[2];for(const pid of ids){if(who?pid!==id||rank.includes(pid)||stage==='result':pid===id){const idx=r.cards[pid];v.cards[pid]=idx==null?null:catalog[topic].words[idx]}}}
- if(stage==='talk'&&mode===MODES[1]&&ids.includes(id))v.liarWord=catalog[topic].words[r.cards[r.liar]][0];
  if(stage==='count')v.current=r.logs.at(-1);
  if(stage==='guess'||stage==='result'){v.liar=r.liar;v.judge=r.judge;v.marked=r.marked}
  if(stage==='result'){Object.assign(v,{logs:r.logs,gains:r.gains,outcome:r.outcome});if(mode!==MODES[2]){v.answer=catalog[topic].words[r.answer][0];if(mode===MODES[1])v.alternate=catalog[topic].words[r.cards[r.liar]][0]}}
